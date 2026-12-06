@@ -1,0 +1,39 @@
+[package]
+category = "augment" # must match
+id = "kunfucutsman.Program.BugVision" # must be unique
+past_ids = [] # optional, list of strings
+name = "BugVision"
+long_name = "Bug Vision" # optional, appears in search
+description = "See bug count of players"
+long_description = """
+Every 10f BugVision will display a count for the amount of bugs a player currently has, as long as their sprite is visible to you.
+
+A bug is any Augment with a "BUG" tag inside its package.toml, which should cover most cases.
+
+If this program is bugged then the player will receive a BlindnessBug instead.
+"""
+
+## block specific
+# list of colors, case insensitive
+# valid colors: "red" | "green" | "blue" | "pink" | "yellow" | "white"
+colors = ["pink", "red", "blue", "pink", "yellow", "white"]
+
+# rectangular list of lists, up to 7x7, filled with 0 or 1s to represent the shape
+# the center is where the cursor will hold the shape
+shape = [
+  [0, 0, 0],
+  [0, 1, 0],
+  [0, 0, 0],
+]
+
+# list of package ids
+# used when two augments of the same color touch on a grid
+# or when an augment on a grid is out of bounds
+# any package ids here must also be marked as a dependency
+byproducts = ["dev.konstinople.bugs.BlindnessBug"]
+prevent_byproducts = false # optional, defaults to false, prevents all blocks from creating byproducts
+limit = 9 # optional, defaults to 9
+
+# this section is optional
+[dependencies]
+augments = ["dev.konstinople.bugs.BlindnessBug"] # optional, list of package ids

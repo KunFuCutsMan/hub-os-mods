@@ -1,0 +1,68 @@
+[package]
+category = "card"                           # must match
+id = "kunfucutsman.card.stnd.CutManScissor" # must be unique
+past_ids = []                               # optional, list of strings
+name = "CutScsor"
+long_name = "CutManScissor"                 # optional, appears in search
+icon_texture_path = "icon.png"              # 14x14
+preview_texture_path = "bnChipCutManScissor.png"
+
+description = """Corral enemies w/scissor
+
+Summons scissor on back row of arena, and advances clockwise until it encounters
+an obstacle, then it will turn counterclockwise.
+""" # optional, used in preview
+
+long_description = """
+CutMan.EXE's famous scissor! Now in chip form!
+
+Summons a scissor for 1536f (3 turns) on the back row of the arena, then it will advance clockwise across the enemy field (40f sliding and 20f does nothing, attacks current tile on f30). Once it slides into a tile, it will the specified damage.
+
+If it encounters an immobile obstacle and cannot turn in its current direction, then it will instead move in the opposite direction (i. e. Clockwise to Counterclockwise, Counterclockwise to Clockwise). It will also consider other CutManScissor as obstacles and will tend to avoid them.
+
+If it is stuck on a tile, it will deal the specified damage every 60f until it escapes.
+
+There cannot be more than 2 CutManScissor belonging to the same team at the same time.
+""" # optional, used in battle
+
+damage = 100 # optional, defaults to 0
+
+element = "sword"          # optional, defaults to "none"
+secondary_element = "summon" # optional, defaults to "none"
+
+codes = ['C', 'U', 'T', 'S']
+card_class = "standard"
+
+# optional, case sensitive
+# for valid values, see: https://docs.hubos.dev/client/lua-api/attack-api/hit-props#hit_propsflags
+hit_flags = ["Flinch"]
+
+# optional, defaults to a duration matching level 1 for all statuses
+
+can_boost = true   # optional, defaults to true
+can_charge = true  # optional, defaults to true
+time_freeze = true # optional, defaults to false
+
+skip_time_freeze_intro = false # optional, defaults to false
+prevent_freeze_counter = false # optional, defaults to false
+
+conceal = false # optional, defaults to false
+
+tags = ["CutMan", "Scissor", "Summon"] # optional, list of strings, custom
+
+# hides the card from the deck editor and library
+hidden = false
+
+# this section is optional, see the Battle section for an example
+[defines]
+characters = []
+
+# this section is optional
+[dependencies]
+augments = []    # optional, list of package ids
+encounters = []  # optional, list of package ids
+cards = []       # optional, list of package ids, must also depend on defining package
+characters = []  # optional, list of package ids
+libraries = []   # optional, list of package ids
+statuses = []    # optional, list of package ids
+tile_states = [] # optional, list of package ids

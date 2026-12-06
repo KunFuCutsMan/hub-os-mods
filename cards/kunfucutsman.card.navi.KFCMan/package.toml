@@ -1,0 +1,55 @@
+[package]
+category = "card" # must match
+id = "kunfucutsman.card.navi.KFCMan" # must be unique
+name = "KFCMan"
+long_name = "KFCMan" # optional, appears in search
+icon_texture_path = "icon.png" # 14x14
+preview_texture_path = "preview.png"
+description = "Crystals bug enemies from anywhere!" # optional, used in preview
+long_description = """
+
+""" # optional, used in battle
+
+damage = 100 # optional, defaults to 0
+recover = 0  # optional, defaults to 0
+
+# "none" | "fire" | "aqua" | "elec" | "wood" | "sword" |
+# "wind" | "cursor" | "summon" | "plus" | "break"
+element = "none"           # optional, defaults to "none"
+secondary_element = "none" # optional, defaults to "none"
+
+codes = ['K', 'F', 'C', "*"]
+card_class = "mega"          # optional, "standard" | "mega"| "giga" | "dark" | "recipe"
+limit = 1                    # optional, defaults to 5
+
+# optional, case sensitive
+# for valid values, see: https://docs.hubos.dev/client/lua-api/attack-api/hit-props#hit_propsflags
+hit_flags = ["Flinch", "Flash"]
+# optional, defaults to a duration matching level 1 for all statuses
+status_durations = [
+    { flag_name = "Flash", level = 1 },
+    # or
+    { flag_name = "Flash", duration = 300 },
+]
+
+can_boost = true               # optional, defaults to true
+can_charge = true              # optional, defaults to true
+time_freeze = true             # optional, defaults to false
+skip_time_freeze_intro = false # optional, defaults to false
+prevent_freeze_counter = false # optional, defaults to false
+conceal = false                # optional, defaults to false
+
+tags = ["NAVI"] # optional, list of strings, custom
+
+# hides the card from the deck editor and library
+hidden = false
+
+# this section is optional
+[dependencies]
+augments = []                                     # optional, list of package ids
+encounters = []                                   # optional, list of package ids
+cards = []                                        # optional, list of package ids, must also depend on defining package
+characters = []                                   # optional, list of package ids
+libraries = ["BattleNetwork6.Libraries.ChipNavi"]
+statuses = []                                     # optional, list of package ids
+tile_states = []                                  # optional, list of package ids

@@ -1,0 +1,9 @@
+*
+
+!.gitignore
+!.hubos-client.d.lua
+
+# Only keep everything under my namespace
+!*/
+!**/kunfucutsman*/
+!**/kunfucutsman*/**   
